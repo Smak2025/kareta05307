@@ -11,7 +11,6 @@ import kotlin.concurrent.thread
 class Communicator(
     private val socket: Socket,
 ) {
-
     private val dataListeners = mutableListOf<(String)->Unit>()
 
     fun addDataListener(listener: (String)->Unit) {
