@@ -1,8 +1,8 @@
 package ru.gr05307
 
-import ru.gr05307.net.Server
+import ru.gr05307.net.AsyncServer
 
 fun main() {
-    MainViewModel(Server(5307)).start()
     println("Server started...")
+    MainViewModel(AsyncServer(5307)).start()
 }

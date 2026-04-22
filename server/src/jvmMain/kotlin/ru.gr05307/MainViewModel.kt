@@ -1,11 +1,12 @@
 package ru.gr05307
 
-import ru.gr05307.net.Server
+import kotlinx.coroutines.runBlocking
+import ru.gr05307.net.AsyncServer
 
 class MainViewModel(
-    val server: Server,
+    val server: AsyncServer,
 ) {
-    fun start(){
+    fun start() = runBlocking {
         server.start()
     }
 }

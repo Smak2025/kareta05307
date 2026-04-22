@@ -35,6 +35,7 @@ class AsyncServer(val port: Int) {
                             accept(null, ActionCompletionHandler(continuation))
                         }
                         socket?.let{
+                            println("Client connected")
                             AsyncConnectedClient(it).start()
                         }
                     }

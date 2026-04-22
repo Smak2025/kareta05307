@@ -2,12 +2,12 @@ package ru.gr05307.kareta05307
 
 import androidx.compose.ui.window.Window
 import androidx.compose.ui.window.application
-import ru.gr05307.kareta05307.net.Client
-import ru.gr05307.kareta05307.ui.ConsoleUI
+import ru.gr05307.kareta05307.net.AsyncClient
+import ru.gr05307.kareta05307.ui.App
 import ru.gr05307.kareta05307.ui.UI
 
 class Main(
-    val client: Client,
+    val client: AsyncClient,
     val ui: UI,
 ) {
     fun start(){
@@ -28,10 +28,10 @@ class Main(
 
 fun main() = application {
     val ui = GraphicsUI()
-    val client: Client
+    val client: AsyncClient
     var main: Main? = null
     try {
-        client = Client()
+        client = AsyncClient()
         main = Main(client, ui)
     } catch (_: Exception) {
 

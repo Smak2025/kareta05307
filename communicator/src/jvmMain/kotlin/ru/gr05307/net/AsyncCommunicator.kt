@@ -28,26 +28,35 @@ class AsyncCommunicator (
 
     fun start(){
         communicatorScope.launch {
+            println("Communicator started")
+            isActive = true
             while (isActive) {
                 try{
                     var capacity = Int.SIZE_BYTES
                     repeat(2) {
                         val buf = ByteBuffer.allocate(capacity)
-                        ////TODO: Заполнение буфера
-                        val result = suspendCancellableCoroutine {
-                            socket.read(
-                                buf,
-                                null,
-                                ActionCompletionHandler(it)
-                            )
-                        }
+                        println("Waiting for data")
+                        do {
+                            val result = suspendCancellableCoroutine {
+                                socket.read(
+                                    buf,
+                                    null,
+                                    ActionCompletionHandler(it)
+                                )
+                            }
+                            println("Data received. Iteration $it")
+                        } while (buf.position() < capacity)
                         buf.flip()
-                        if (it == 0) capacity = buf.getInt()
+                        if (it == 0) {
+                            capacity = buf.getInt()
+                            println("Getting capacity: $capacity")
+                        }
                         else {
                             val data = Charsets.UTF_8.decode(buf).toString()
                             dataListeners.forEach {
                                 it(data)
                             }
+                            println("Got: $data")
                         }
                     }
                 } catch (_: Throwable) {
@@ -58,6 +67,7 @@ class AsyncCommunicator (
     }
 
     suspend fun sendData(data: String) {
+        println("Sending data: $data")
         val byteArray = data.toByteArray()
         val buf =  ByteBuffer.allocate(byteArray.size + Int.SIZE_BYTES)
         buf.putInt(byteArray.size)
@@ -70,7 +80,8 @@ class AsyncCommunicator (
                 ActionCompletionHandler(it)
             )
         }
+        println("Data sended")
     }
 
-    fun stop(){isActive = false}
+    fun stop(){ isActive = false }
 }
